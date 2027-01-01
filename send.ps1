@@ -1,4 +1,4 @@
-﻿# LUMI-FT V1
+# LUMI-FT V1
 $ErrorActionPreference = 'Stop'
 $MaxBytes = 500MB
 $Provider = 'qurl.sh'
@@ -75,8 +75,11 @@ try {
 
     $link = $null
     foreach ($line in $raw) {
-        if ($line -match 'You can download your file at (https://qurl.sh/S+)') { $link = $Matches[1]; break }
-        if ($line -match '(https://qurl.sh/(?!qr/)S+)') { $link = $Matches[1]; break }
+        $idx = $line.IndexOf('https://qurl.sh/')
+        if ($idx -ge 0) {
+            $candidate = $line.Substring($idx).Split(' ')[0]
+            if ($candidate -notlike 'https://qurl.sh/qr/*') { $link = $candidate; break }
+        }
     }
     if (-not $link) { Fail "upload finished but no download link was returned." }
 
