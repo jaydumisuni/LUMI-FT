@@ -1,4 +1,4 @@
-# LUMI-FT V1
+﻿# LUMI-FT V1
 $ErrorActionPreference = 'Stop'
 $MaxBytes = 500MB
 $Provider = 'qurl.sh'
@@ -70,7 +70,7 @@ try {
     Write-Host "SHA-256: $sha"
     Write-Host ""
     Write-Host "Uploading..." -ForegroundColor Cyan
-    $raw = & curl.exe --fail --silent --show-error --progress-bar -T $target https://qurl.sh 2>&1
+    $raw = & curl.exe --fail --silent --show-error --progress-bar -T $target https://qurl.sh 2> CON
     if ($LASTEXITCODE -ne 0) { Fail "upload failed." }
 
     $link = $null
@@ -90,3 +90,4 @@ try {
 finally {
     Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
 }
+
