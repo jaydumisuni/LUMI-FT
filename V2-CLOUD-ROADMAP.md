@@ -1,0 +1,1 @@
+# V2 cloud provider roadmap\n\nReserved: Google Drive, OneDrive, Dropbox and resumable transfers for payloads above 500 MB. Do not make these providers a V1 dependency.\n
